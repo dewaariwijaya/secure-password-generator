@@ -1,0 +1,29 @@
+# Sample commands for secure-password-generator
+# (Run them yourself - never use a password printed in documentation.)
+
+# Default: one 20-character password, all character classes
+python3 secure_password_generator.py
+
+# Shorter, without look-alike characters
+python3 secure_password_generator.py --length 16 --exclude-ambiguous
+
+# Letters and digits only (some sites reject symbols)
+python3 secure_password_generator.py --length 24 --no-symbols
+
+# Several at once
+python3 secure_password_generator.py --count 5
+
+# Passphrase, 9 words by default (~75 bits with this word list)
+python3 secure_password_generator.py --passphrase
+
+# Passphrase variants
+python3 secure_password_generator.py --passphrase --words 10
+python3 secure_password_generator.py --passphrase --capitalize --add-digit
+python3 secure_password_generator.py --passphrase --separator .
+
+# Entropy comparison table (deterministic, generates no secrets)
+python3 secure_password_generator.py --sample
+
+# JSON output for scripts
+python3 secure_password_generator.py --json
+python3 secure_password_generator.py --passphrase --json
